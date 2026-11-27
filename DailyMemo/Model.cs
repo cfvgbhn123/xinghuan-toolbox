@@ -43,23 +43,23 @@ public sealed class MemoData
     public List<MemoTask> Tasks { get; set; } = [];
     public static List<MemoTask> Presets() =>
     [
-        new() { Title = "手机 ADB 任务半自动", Note = "每日处理手机 ADB 半自动任务" },
-        new() { Title = "乌托邦机器人 · 京东豆状态", Note = "查看乌托邦机器人的京东豆状态" },
-        new() { Title = "苹果备用手机签到", Note = "完成备用 iPhone 的每日签到" },
-        new() { Title = "查看同花顺", Note = "每日 09:30 查看同花顺", Timed = true, MinuteOfDay = 570 },
-        new() { Title = "工商银行 App 签到", Note = "每日 09:30 完成工行签到", Timed = true, MinuteOfDay = 570 },
-        new() { Title = "大众点评 · 霸王餐刷新", Note = "每日 10:00 查看霸王餐刷新", Timed = true, MinuteOfDay = 600 },
-        new() { Title = "抖音 · 道具卡刷新兑换", Note = "每日 10:00 查看道具卡刷新并兑换", Timed = true, MinuteOfDay = 600 },
+        new() { Title = "整理今日待办", Note = "梳理今天需要处理的事项" },
+        new() { Title = "检查日历安排", Note = "确认近期会议、约定和截止日期" },
+        new() { Title = "整理工作文件", Note = "按项目整理常用文档和下载目录" },
+        new() { Title = "制定上午计划", Note = "09:30 确定上午优先处理的工作", Timed = true, MinuteOfDay = 570 },
+        new() { Title = "起身活动", Note = "09:30 起身伸展，放松肩颈", Timed = true, MinuteOfDay = 570 },
+        new() { Title = "喝水休息", Note = "10:00 喝水并短暂休息", Timed = true, MinuteOfDay = 600 },
+        new() { Title = "检查任务进度", Note = "10:00 回顾当前任务的完成情况", Timed = true, MinuteOfDay = 600 },
         .. ExtraPresets()
     ];
     public static List<MemoTask> ExtraPresets() =>
     [
-        new() { Title = "双机抖音金豆", Note = "每日完成两台手机的抖音金豆任务，双机完成后批阅" },
-        new() { Title = "双机拼多多签到", Note = "每日完成两台手机的拼多多签到，双机完成后批阅" },
-        new() { Title = "双机快手极速版", Note = "每日完成两台手机的快手极速版任务，双机完成后批阅" },
-        new() { Title = "检查 Codex 刷新和 Token 余量", Note = "每日检查 Codex 刷新情况和 Token 剩余额度" },
-        new() { Title = "大众点评 · 一篇 100 字评论", Note = "每日完成一篇 100 字的大众点评评论" },
-        new() { Title = "抖音 · 一篇 45 字 3 图评论", Note = "每日完成一篇 45 字、配 3 张图片的抖音评论" }
+        new() { Title = "备份重要资料", Note = "将重要文档保存到自己的备份目录" },
+        new() { Title = "阅读学习", Note = "安排一段专注学习或阅读的时间" },
+        new() { Title = "清理桌面", Note = "整理桌面文件和不用的快捷方式" },
+        new() { Title = "复盘当天进展", Note = "记录已完成的工作和需要继续跟进的事项" },
+        new() { Title = "准备明日计划", Note = "列出明天优先处理的三件事" },
+        new() { Title = "检查家用物品", Note = "查看常用生活用品是否需要补充" }
     ];
     public void UpgradePresets()
     {
