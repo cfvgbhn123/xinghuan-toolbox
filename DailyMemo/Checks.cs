@@ -9,7 +9,7 @@ internal static class Checks
         try
         {
             var now = new DateTime(2026, 11, 9, 9, 30, 0);
-            var presets = MemoData.Presets(); Check(presets.Count == 13, "thirteen user presets"); Check(presets.Count(t => !t.Timed) == 9, "nine standing tasks");
+            var presets = MemoData.Presets(); Check(presets.Count == 13, "thirteen general example presets"); Check(presets.Count(t => !t.Timed) == 9, "nine standing tasks");
             Check(presets.Count(t => t.Timed && t.MinuteOfDay == 570) == 2 && presets.Count(t => t.Timed && t.MinuteOfDay == 600) == 2, "correct scheduled times");
             var task = presets[3]; Check(!task.Due(now.AddMinutes(-1), 15), "no early reminder"); Check(task.Due(now, 15), "remind at exact time");
             task.LastReminder = now; Check(!task.Due(now.AddMinutes(14), 15), "cooldown prevents repeat"); Check(task.Due(now.AddMinutes(15), 15), "repeat when incomplete");
@@ -35,9 +35,9 @@ internal static class Checks
             var alreadyAdded = new MemoData { Initialized = true, Tasks = MemoData.ExtraPresets() }; alreadyAdded.UpgradePresets();
             Check(alreadyAdded.Tasks.Count == 6, "manual matching tasks do not duplicate");
             var revisionOne = new MemoData { Initialized = true, PresetRevision = 1, Tasks = [] }; revisionOne.UpgradePresets();
-            Check(revisionOne.Tasks.Count == 3 && revisionOne.Tasks[0].Title.Contains("Codex"), "revision-one upgrade adds new tasks without restoring deleted older presets");
+            Check(revisionOne.Tasks.Count == 3 && revisionOne.Tasks[0].Title == MemoData.ExtraPresets()[3].Title, "revision-one upgrade adds new tasks without restoring deleted older presets");
             var revisionTwo = new MemoData { Initialized = true, PresetRevision = 2, Tasks = [] }; revisionTwo.UpgradePresets();
-            Check(revisionTwo.Tasks.Count == 2 && revisionTwo.Tasks.All(t => t.Title.Contains("评论")) && revisionTwo.Tasks[1].Note.Contains("3 张"), "revision-two upgrade adds only the two review reminders with exact requirements");
+            Check(revisionTwo.Tasks.Count == 2 && revisionTwo.Tasks.Select(t => t.Title).SequenceEqual(MemoData.ExtraPresets().Skip(4).Select(t => t.Title)), "revision-two upgrade adds only the latest general examples");
             File.WriteAllLines(Path.Combine(AppContext.BaseDirectory, "checks.txt"), report); return 0;
         }
         catch (Exception e) { report.Add(e.ToString()); File.WriteAllLines(Path.Combine(AppContext.BaseDirectory, "checks.txt"), report); return 1; }
