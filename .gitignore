@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/release/
+Toolbox/build/
+.vs/
+*.user
+*.suo
+*.tmp
+*.log
+.env
+.env.*
+!.env.example
