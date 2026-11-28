@@ -4,6 +4,8 @@ Windows 桌面托盘助手：统一网络监控、事项提醒、局域网键鼠
 
 当前工程版本为 **1.5.2**，以 `Toolbox/Toolbox.csproj` 为准。技术栈为 C# / WinForms / .NET 10，面向 Windows 10/11 x64。仓库提供当前源码与构建资源，安装包需要自行生成。
 
+许可证：[MIT](LICENSE)（第三方组件按各自许可证分发，详见文末）。
+
 ## 阅读导航
 
 - [快速跑起来](#快速跑起来)
@@ -14,6 +16,7 @@ Windows 桌面托盘助手：统一网络监控、事项提醒、局域网键鼠
 - [构建发布与安装包](#构建发布与安装包)
 - [测试与命令行](#测试与命令行)
 - [常见问题](#常见问题)
+- [许可证](#许可证)
 
 ## 快速跑起来
 
@@ -360,3 +363,13 @@ OrbitToolbox.exe --exit
 | 关窗口后仍有进程 | 属于托盘常驻行为，使用“退出助手”结束 |
 
 项目依赖见 `Toolbox.csproj`。分发随附 7-Zip 时应一并保留 `tools/7zip/` 下许可与对应源码。
+
+## 许可证
+
+除另有许可声明的第三方文件外，星环工具箱的自有源码采用 [MIT License](LICENSE)，版权所有 © 2026 cfvgbhn123。使用、修改或分发时请保留版权与许可声明。
+
+第三方组件、测试样例和依赖继续遵循各自的许可证，不由本项目的 MIT 许可证重新授权：
+
+- [7-Zip](Toolbox/tools/7zip/License.txt)：保留随附的 [GNU LGPL 文本](Toolbox/tools/7zip/copying.txt)、[unRAR 许可](Toolbox/tools/7zip/unRarLicense.txt)及 [对应源码](Toolbox/tools/7zip/source/)。分发压缩引擎时保留这些文件。
+- [压缩格式测试样例](Toolbox/tests/archive-fixtures/LICENSE)：保留原有 ISC 许可和版权声明。
+- 安装器语言文件以及 NuGet 等第三方依赖：遵循文件或依赖包随附的许可与版权声明。
